@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Responsive Navigation Bar</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root{
+
+            --neon-1: #7efcff;
+
+            --neon-2: #9b5cff;
+
+            --bg-dark-1: #06121a;
+
+            --glass-bg: rgba(255,255,255,0.04);
+
+        }
+
+
+
+        html,body{height:100%;}
+
+        body {
+
+            margin:0;
+
+            padding-top: 56px;
+
+            font-family: 'Orbitron', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+
+            color: #e6f7ff;
+
+            background: linear-gradient(120deg,#041426 0%, #071126 40%, #0b1b2b 100%);
+
+            overflow-x: hidden;
+
+            position:relative;
+
+        }
+
+
+
+        
+
+        body::before{
+
+            content: '';
+
+            position: fixed;
+
+            inset:0;
+
+            background: linear-gradient(45deg, rgba(126,252,255,0.06), rgba(155,92,255,0.06), rgba(14,162,255,0.06));
+
+            background-size: 400% 400%;
+
+            animation: gradientShift 12s linear infinite;
+
+            pointer-events:none;
+
+            mix-blend-mode: screen;
+
+            z-index:0;
+
+        }
+
+
+
+        @keyframes gradientShift{
+
+            0%{background-position:0% 50%}
+
+            50%{background-position:100% 50%}
+
+            100%{background-position:0% 50%}
+
+        }
+
+
+
+        /* subtle starfield using radial gradients */
+
+        body::after{
+
+            content:'';
+
+            position: fixed;
+
+            inset:0;
+
+            background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
+
+            background-size: 200px 200px, 400px 400px;
+
+            opacity: 0.6;
+
+            transform: translateZ(0);
+
+            animation: starsMove 40s linear infinite;
+
+            pointer-events:none;
+
+            z-index:0;
+
+        }
+
+
+
+        @keyframes starsMove{
+
+            from{background-position:0 0,0 0}
+
+            to{background-position:-2000px 1000px,-1000px -500px}
+
+        }
+
+
+
+        /* Navbar - translucent + neon accents */
+
+        .navbar-custom{
+
+            background: rgba(6,12,20,0.45) !important;
+
+            backdrop-filter: blur(6px);
+
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+
+            box-shadow: 0 6px 24px rgba(6,20,30,0.6);
+
+            z-index: 1030;
+
+        }
+
+
+
+        .navbar-brand{
+
+            font-weight:700;
+
+            font-size:1.25rem;
+
+            color:var(--neon-1) !important;
+
+            text-shadow: 0 0 8px rgba(126,252,255,0.18), 0 0 20px rgba(155,92,255,0.06);
+
+        }
+
+
+
+        .nav-link{
+
+            margin: 0 8px;
+
+            color: rgba(230,247,255,0.9) !important;
+
+            transition: color .18s ease, text-shadow .18s ease;
+
+        }
+
+
+
+        .nav-link:hover{ color: var(--neon-1) !important; text-shadow: 0 0 8px rgba(126,252,255,0.12);} 
+
+
+
+        /* Sections and content cards - glass style */
+
+        section{ padding: 80px 0; position:relative; z-index:1; }
+
+        .home-section{ min-height: 60vh; display:flex; align-items:center; }
+
+
+
+        .glass-card, .card{
+
+            background: var(--glass-bg);
+
+            border: 1px solid rgba(255,255,255,0.06);
+
+            box-shadow: 0 8px 32px rgba(2,6,23,0.6);
+
+            color: #e6f7ff;
+
+            backdrop-filter: blur(6px) saturate(120%);
+
+        }
+
+
+
+        .btn-primary{
+
+            background: linear-gradient(90deg, var(--neon-1), var(--neon-2));
+
+            border: none;
+
+            box-shadow: 0 6px 18px rgba(155,92,255,0.14), 0 2px 6px rgba(126,252,255,0.06) inset;
+
+        }
+
+
+
+        .btn-outline-primary{
+
+            color: var(--neon-1);
+
+            border-color: rgba(126,252,255,0.12);
+
+        }
+
+
+
+        .display-4, .display-5{ text-shadow: 0 6px 24px rgba(2,6,23,0.6); }
+
+
+
+        /* utilities */
+
+        .lead{ color: rgba(230,247,255,0.85); }
+
+
+
+        @media (max-width: 991px){
+
+            .btn-cta{ width:100%; }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="#">MyWebsite</a>
+
+            
+
+            <!-- Hamburger Toggle Button -->
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            
+
+            <!-- Collapsible Navigation Links -->
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+
+                        <a class="nav-link active" href="#home">Home</a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#about">About</a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#services">Services</a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#portfolio">Portfolio</a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="nav-link" href="#contact">Contact</a>
+
+                    </li>
+
+                    <li class="nav-item">
+
+                        <a class="btn btn-primary btn-cta" href="#signup">Sign Up</a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- Demo Sections -->
+
+    <section id="home" class="home-section">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-8">
+
+                    <h1 class="display-4 fw-bold mb-3">Welcome to MyWebsite</h1>
+
+                    <p class="lead mb-4">We create amazing digital experiences that help businesses grow and connect with their customers. Resize your browser window to see the navigation bar collapse into a hamburger menu on smaller screens.</p>
+
+                    <div class="d-flex gap-3">
+
+                        <button class="btn btn-primary btn-lg">Get Started</button>
+
+                        <button class="btn btn-outline-secondary btn-lg">Learn More</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section id="about">
+
+        <div class="container">
+
+            <h2 class="display-5 fw-bold mb-4">About Us</h2>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-4">
+
+                    <h4>Our Mission</h4>
+
+                    <p>We're dedicated to delivering innovative solutions that empower businesses to thrive in the digital age. With over 10 years of experience, we've helped hundreds of clients achieve their goals through cutting-edge technology and creative thinking.</p>
+
+                </div>
+
+                <div class="col-md-6 mb-4">
+
+                    <h4>Our Values</h4>
+
+                    <p>Innovation, integrity, and excellence drive everything we do. We believe in building lasting partnerships with our clients and creating solutions that make a real difference in their success.</p>
+
+                </div>
+
+            </div>
+
+            <div class="row mt-4">
+
+                <div class="col-md-4 text-center">
+
+                    <h3 class="text-primary">500+</h3>
+
+                    <p>Projects Completed</p>
+
+                </div>
+
+                <div class="col-md-4 text-center">
+
+                    <h3 class="text-primary">200+</h3>
+
+                    <p>Happy Clients</p>
+
+                </div>
+
+                <div class="col-md-4 text-center">
+
+                    <h3 class="text-primary">50+</h3>
+
+                    <p>Team Members</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section id="services">
+
+        <div class="container">
+
+            <h2 class="display-5 fw-bold mb-4 text-center">Our Services</h2>
+
+            <p class="lead text-center mb-5">Comprehensive solutions tailored to your business needs</p>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <div class="card h-100 shadow-sm">
+
+                        <div class="card-body">
+
+                            <h4 class="card-title">Web Development</h4>
+
+                            <p class="card-text">Custom websites and web applications built with modern technologies. Responsive, fast, and optimized for all devices.</p>
+
+                            <ul class="list-unstyled">
+
+                                <li>✓ Responsive Design</li>
+
+                                <li>✓ E-commerce Solutions</li>
+
+                                <li>✓ CMS Integration</li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card h-100 shadow-sm">
+
+                        <div class="card-body">
+
+                            <h4 class="card-title">Mobile Apps</h4>
+
+                            <p class="card-text">Native and cross-platform mobile applications that deliver exceptional user experiences on iOS and Android.</p>
+
+                            <ul class="list-unstyled">
+
+                                <li>✓ iOS & Android</li>
+
+                                <li>✓ React Native</li>
+
+                                <li>✓ App Store Optimization</li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="card h-100 shadow-sm">
+
+                        <div class="card-body">
+
+                            <h4 class="card-title">Digital Marketing</h4>
+
+                            <p class="card-text">Strategic marketing campaigns that drive traffic, engagement, and conversions across all digital channels.</p>
+
+                            <ul class="list-unstyled">
+
+                                <li>✓ SEO & SEM</li>
+
+                                <li>✓ Social Media</li>
+
+                                <li>✓ Content Strategy</li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section id="portfolio">
+
+        <div class="container">
+
+            <h2 class="display-5 fw-bold mb-4 text-center">Our Portfolio</h2>
+
+            <p class="lead text-center mb-5">Featured projects that showcase our expertise</p>
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <div class="card shadow">
+
+                        <div class="card-body">
+
+                            <span class="badge bg-primary mb-2">E-commerce</span>
+
+                            <h4 class="card-title">Fashion Retail Platform</h4>
+
+                            <p class="card-text">Built a complete e-commerce solution for a leading fashion brand, handling 10,000+ daily transactions with seamless checkout and inventory management.</p>
+
+                            <p class="text-muted mb-2"><strong>Technologies:</strong> React, Node.js, MongoDB</p>
+
+                            <a href="#" class="btn btn-outline-primary">View Case Study</a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="card shadow">
+
+                        <div class="card-body">
+
+                            <span class="badge bg-success mb-2">Mobile App</span>
+
+                            <h4 class="card-title">Fitness Tracking App</h4>
+
+                            <p class="card-text">Developed a cross-platform fitness app with real-time tracking, social features, and personalized workout plans. 50K+ downloads in the first month.</p>
+
+                            <p class="text-muted mb-2"><strong>Technologies:</strong> React Native, Firebase, AWS</p>
+
+                            <a href="#" class="btn btn-outline-primary">View Case Study</a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="card shadow">
+
+                        <div class="card-body">
+
+                            <span class="badge bg-warning mb-2">Web App</span>
+
+                            <h4 class="card-title">Project Management Tool</h4>
+
+                            <p class="card-text">Created an intuitive project management platform for teams, featuring real-time collaboration, task tracking, and analytics dashboards.</p>
+
+                            <p class="text-muted mb-2"><strong>Technologies:</strong> Vue.js, Python, PostgreSQL</p>
+
+                            <a href="#" class="btn btn-outline-primary">View Case Study</a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="card shadow">
+
+                        <div class="card-body">
+
+                            <span class="badge bg-info mb-2">Website</span>
+
+                            <h4 class="card-title">Corporate Website Redesign</h4>
+
+                            <p class="card-text">Redesigned a corporate website with modern UI/UX, resulting in 150% increase in user engagement and 80% improvement in page load times.</p>
+
+                            <p class="text-muted mb-2"><strong>Technologies:</strong> HTML5, CSS3, JavaScript</p>
+
+                            <a href="#" class="btn btn-outline-primary">View Case Study</a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section id="contact">
+
+        <div class="container">
+
+            <h2 class="display-5 fw-bold mb-4 text-center">Get In Touch</h2>
+
+            <p class="lead text-center mb-5">Have a project in mind? Let's talk about how we can help you succeed.</p>
+
+            <div class="row">
+
+                <div class="col-lg-6 mb-4">
+
+                    <h4 class="mb-3">Contact Information</h4>
+
+                    <p><strong>Address:</strong><br>123 Business Street, Suite 100<br>New York, NY 10001</p>
+
+                    <p><strong>Phone:</strong><br>(555) 123-4567</p>
+
+                    <p><strong>Email:</strong><br>hello@mywebsite.com</p>
+
+                    <p><strong>Business Hours:</strong><br>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 10:00 AM - 4:00 PM<br>Sunday: Closed</p>
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <form>
+
+                        <div class="mb-3">
+
+                            <label for="name" class="form-label">Name</label>
+
+                            <input type="text" class="form-control" id="name" placeholder="Your name">
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="email" class="form-label">Email</label>
+
+                            <input type="email" class="form-control" id="email" placeholder="your@email.com">
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="message" class="form-label">Message</label>
+
+                            <textarea class="form-control" id="message" rows="4" placeholder="Tell us about your project..."></textarea>
+
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">Send Message</button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        // Smooth scrolling for anchor links
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+
+            anchor.addEventListener('click', function (e) {
+
+                e.preventDefault();
+
+                const target = document.querySelector(this.getAttribute('href'));
+
+                if (target) {
+
+                    target.scrollIntoView({
+
+                        behavior: 'smooth',
+
+                        block: 'start'
+
+                    });
+
+                    // Close mobile menu after clicking
+
+                    const navbarCollapse = document.getElementById('navbarNav');
+
+                    if (navbarCollapse.classList.contains('show')) {
+
+                        bootstrap.Collapse.getInstance(navbarCollapse).hide();
+
+                    }
+
+                }
+
+            });
+
+        });
+
+
+
+        // Update active link on scroll
+
+        window.addEventListener('scroll', () => {
+
+            let current = '';
+
+            document.querySelectorAll('section').forEach(section => {
+
+                const sectionTop = section.offsetTop;
+
+                if (scrollY >= sectionTop - 60) {
+
+                    current = section.getAttribute('id');
+
+                }
+
+            });
+
+
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+
+                link.classList.remove('active');
+
+                if (link.getAttribute('href') === #${current}) {
+
+                    link.classList.add('active');
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
